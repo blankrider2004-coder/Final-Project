@@ -1,0 +1,7 @@
+1. The pulse servo works by rotating based on on the length of a high pulse that is sent. The length of the pulse determines where the servo moves. If the pulse is 1 ms it will rotate to 0 degrees, 1.5 ms for 90 degrees, and 2 ms for 180 degrees.
+
+2. CTL, CFG, TBMR, ILR, PR, ICR, IMR
+
+3. 320000 ticks
+
+4. The ouptut pin is set after 20 ms after it was last set since it expects to see a pulse every 20 ms, then it is cleared after a time between 1 and 2 ms depending on how much it is wanting to be rotated.

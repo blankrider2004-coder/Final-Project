@@ -1,0 +1,17 @@
+#ifndef PING_H_
+#define PING_H_
+
+#include <stdint.h>
+#include <stdbool.h>
+#include <inc/tm4c123gh6pm.h>
+#include "driverlib/interrupt.h"
+volatile enum {LOW, HIGH, DONE} state; // set by ISR
+volatile unsigned int rising_time; //Pulse start time: Set by ISR
+volatile unsigned int falling_time; //Pulse end time: Set by ISR
+volatile unsigned int overflows;
+
+void ping_init(void);
+void ping_read(void);
+void TIMER3B_Handler(void);
+
+#endif
